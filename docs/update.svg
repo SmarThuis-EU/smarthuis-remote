@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="468" viewBox="0 0 680 468" role="img" aria-labelledby="title">
+<title id="title">In vier stappen naar de nieuwste SmarThuis-firmware</title>
+<rect width="680" height="468" rx="24" fill="#eef4fb"/>
+<g font-family="Arial, sans-serif" fill="#152944">
+<g transform="translate(14 14)">
+<rect width="652" height="89" rx="15" fill="white"/>
+<circle cx="37" cy="44" r="20" fill="#145cb6"/><text x="37" y="51" text-anchor="middle" fill="white" font-size="20" font-weight="bold">1</text>
+<text x="76" y="37" font-weight="bold" font-size="21">Marketplace</text><text x="76" y="64" font-size="18" fill="#465977">SmarThuis Remote  ·  ⋮</text>
+<rect x="371" y="19" width="266" height="51" rx="25" fill="#e3efff"/><text x="504" y="51" font-size="19" text-anchor="middle" font-weight="bold">Informatie vernieuwen</text></g><g transform="translate(14 113)">
+<rect width="652" height="89" rx="15" fill="white"/>
+<circle cx="37" cy="44" r="20" fill="#145cb6"/><text x="37" y="51" text-anchor="middle" fill="white" font-size="20" font-weight="bold">2</text>
+<text x="76" y="37" font-weight="bold" font-size="21">Home Assistant</text><text x="76" y="64" font-size="18" fill="#465977">Update beschikbaar</text>
+<rect x="371" y="19" width="266" height="51" rx="25" fill="#e3efff"/><text x="504" y="51" font-size="19" text-anchor="middle" font-weight="bold">Update  →  Bijwerken</text></g><g transform="translate(14 212)">
+<rect width="652" height="89" rx="15" fill="white"/>
+<circle cx="37" cy="44" r="20" fill="#145cb6"/><text x="37" y="51" text-anchor="middle" fill="white" font-size="20" font-weight="bold">3</text>
+<text x="76" y="37" font-weight="bold" font-size="21">Touchscreen</text><text x="76" y="64" font-size="18" fill="#465977">☰   Menu rechtsboven</text>
+<rect x="371" y="19" width="266" height="51" rx="25" fill="#ffcc42"/><text x="504" y="51" font-size="19" text-anchor="middle" font-weight="bold">Update toestaan</text></g><g transform="translate(14 311)">
+<rect width="652" height="89" rx="15" fill="white"/>
+<circle cx="37" cy="44" r="20" fill="#145cb6"/><text x="37" y="51" text-anchor="middle" fill="white" font-size="20" font-weight="bold">4</text>
+<text x="76" y="37" font-weight="bold" font-size="21">Home Assistant</text><text x="76" y="64" font-size="18" fill="#465977">Apparaat  →  Firmware</text>
+<rect x="371" y="19" width="266" height="51" rx="25" fill="#e3efff"/><text x="504" y="51" font-size="19" text-anchor="middle" font-weight="bold">Bijwerken</text></g>
+<text x="340" y="440" font-size="19" text-anchor="middle" font-weight="bold" fill="#13694f">✓  Up-to-date  ·  Beide versienummers zijn gelijk</text></g></svg>

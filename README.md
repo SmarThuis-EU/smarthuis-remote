@@ -2,7 +2,7 @@
 
 Lokale Home Assistant-integratie voor de SmarThuis Remote M3 Slim op de Guition JC4827W543C. Kies per afstandsbediening maximaal acht kamers met elk acht apparaten. Tik op een lampicoon om te schakelen of op de tegel om helderheid en kleur in te stellen. Rolluiken ondersteunen openen, stoppen, sluiten en positie voor zover het apparaat dat toelaat.
 
-**Testversie 1.0.0-rc.2** · Getest in Home Assistant Core 2026.12.4 met een gesimuleerde remote. De fysieke bediening en firmware-update op een echte Guition zijn nog niet gevalideerd. Dit is een aangepaste integratie van SmarThuis.
+**Testversie 1.0.0-rc.2** · Getest in Home Assistant Core 2026.12.4 met een gesimuleerde remote. De wifi-update van RC1 naar RC2 is ook op een Guition JC4827W543C uitgevoerd en bevestigd in Home Assistant. De nieuwe aanraakbediening moet nog in de praktijk worden getest. Dit is een aangepaste integratie van SmarThuis.
 
 ## Nieuw in RC2
 
@@ -11,7 +11,7 @@ Lokale Home Assistant-integratie voor de SmarThuis Remote M3 Slim op de Guition 
 - Tik op het lampicoon voor directe visuele feedback. De tegel toont tijdelijk de gekozen stand en neemt daarna de gemelde stand van Home Assistant over. Tik op de rest van de tegel voor de instellingen.
 - De integratie vraagt elke halve seconde om opdrachten in plaats van elke seconde. De werkelijke reactietijd hangt ook af van wifi en de lamp.
 
-Werk eerst de integratie bij en volg daarna [Touchscreen en updates](#touchscreen-en-updates).
+[Bekijk hoe je updates zoekt en installeert](#updates-zoeken-en-installeren).
 
 ## Installatie via Home Assistant Marketplace
 
@@ -38,13 +38,40 @@ Gebruik Home Assistant 2026.12 of nieuwer. Maak eerst een back-up. De ingebouwde
 
 <img src="docs/instellen.jpg" width="460" alt="Kamer instellen met velden voor naam, zichtbare apparaten en volgorde">
 
-## Touchscreen en updates
+## Updates zoeken en installeren
+
+De **integratie** draait in Home Assistant. Die bevat het firmwarebestand voor het **touchscreen**. Werk ze in deze volgorde bij. Bij een gewone update hoef je niet opnieuw te koppelen.
+
+![Voorbeeld van de knoppen in Marketplace, op de remote en in Home Assistant](docs/update.svg)
+
+### 1. Zoek de update in Home Assistant
+
+1. Open **Instellingen → Systeem → Updates** en kies **Zoek naar updates**. Staat er al een lijst met updates bovenaan **Instellingen**? Dan kun je die ook openen.
+2. Zoek **SmarThuis Remote**. Ontbreekt de update? Open **Instellingen → Marketplace**, zoek **SmarThuis Remote** en open de integratie. Kies rechtsboven **⋮ → Informatie vernieuwen**. Wacht even en herlaad de pagina.
+3. Bij **Update beschikbaar** kies je **Update → Bijwerken**. Wacht tot de geïnstalleerde versie overeenkomt met de nieuwste versie.
+4. Vraagt Marketplace om een herstart? Kies **Home Assistant herstarten → Herstart Home Assistant → Herstart** op een moment dat je automatiseringen kort mogen stoppen. Wacht tot Home Assistant en de remote weer verbonden zijn.
+
+> Marketplace kan een korte GitHub-code tonen, bijvoorbeeld `a66e2d8` voor de eerste RC2-publicatie. Deze code verandert ook bij wijzigingen in de handleiding. Alleen een hogere firmwareversie op de apparaatpagina vraagt om een update van het scherm.
+
+### 2. Werk de remote bij via wifi
+
+1. Open **Instellingen → Apparaten & diensten → SmarThuis Remote** en selecteer je apparaat. Heb je het voorbeeld-dashboard? Kies dan **SmarThuis Remote → Apparaat en firmware** in de zijbalk.
+2. Open **Configuratie → Firmware**. Vergelijk **Geïnstalleerde versie** en **Nieuwste versie**. Zijn die gelijk en staat er **Up-to-date**? Dan ben je klaar.
+3. Bij **Update beschikbaar** sluit je de remote aan op een stabiele USB-voeding. Een oplader is voldoende. De firmware gaat via wifi.
+4. Tik op het touchscreen rechtsboven op **☰ → Update toestaan**. Laat het venster **Firmware-update** open. Wacht twee seconden en klik binnen vijf minuten in Home Assistant op **Bijwerken**. De tekst op het touchscreen noemt deze actie **Installeren**.
+5. Laat de voeding aangesloten terwijl de remote opnieuw opstart. Controleer daarna in **Firmware** of er **Up-to-date** staat en beide versies gelijk zijn. Bij de update van RC1 naar RC2 zie je dan tweemaal `1.0.0-rc.2`.
+
+### Geen update zichtbaar?
+
+- **Firmware is niet beschikbaar** — Wacht tot Home Assistant klaar is met opstarten. Controleer bij het apparaat onder **Diagnose** of **Verbinding** op **Verbonden** staat.
+- **De remote toont nog de oude versie als nieuwste** — Controleer eerst of de integratie in Marketplace is bijgewerkt en Home Assistant daarna is herstart. De remote vergelijkt de firmware met het bestand in de geladen integratie.
+- **Toestemming verlopen** — Controleer eerst of de update nog loopt of al klaar is. Als de oude versie actief is en de update is afgewezen, kies dan opnieuw **Update toestaan** en daarna **Bijwerken**.
+
+## Eerste installatie van het touchscreen
 
 Een nieuw scherm heeft eenmalig het volledige USB-installatiepakket van SmarThuis nodig. Scan na installatie de wifi-QR op het scherm en open http://192.168.4.1 via het tijdelijke netwerk om je 2,4GHz-wifi op te slaan. Verbind daarna je telefoon weer met je thuisnetwerk.
 
 Het bestand firmware.bin is alleen de OTA-toepassing voor de JC4827W543C met SmarThuis OTA-partities. Gebruik dit bestand nooit als volledige USB-installatie. Versie 0.1.0 vereist eenmalig een nieuwe USB-installatie.
-
-Werk bij een nieuwe versie eerst de integratie bij via Marketplace en herstart Home Assistant. Controleer bij het apparaat of er een nieuwere firmware is. Sluit de remote aan op stabiele USB-voeding. Tik op het scherm op **Menu → Update toestaan**, wacht twee seconden en kies binnen vijf minuten **Firmware → Installeren** in Home Assistant. Laat de voeding aangesloten tot de nieuwe versie zichtbaar is.
 
 ## Privénetwerk en ondersteuning
 
