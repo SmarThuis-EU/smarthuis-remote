@@ -4,10 +4,11 @@
     "step": {
       "user": {
         "title": "Pair your remote",
-        "description": "Enter the six digits shown on the display.",
+        "description": "Tap **Toon mijn code** on your remote and enter the six digits. If asked, enter the address below the code. You can edit the rooms later.",
         "data": {
           "host": "Local IP address or hostname",
-          "pin": "Pairing code"
+          "pin": "Pairing code",
+          "auto_lights": "Automatically add my rooms and lights"
         }
       },
       "reconfigure": {
@@ -36,7 +37,8 @@
         "title": "Manage screens",
         "data": {
           "screen": "Room"
-        }
+        },
+        "description": "Select a room to edit it or add a new room."
       },
       "edit": {
         "title": "Room settings",

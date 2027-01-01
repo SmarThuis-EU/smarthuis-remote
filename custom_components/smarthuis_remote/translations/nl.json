@@ -4,24 +4,25 @@
     "step": {
       "user": {
         "title": "Remote koppelen",
-        "description": "Neem de code over van je touchscreen. Gebruik bij verbindingsproblemen het IP-adres op het scherm.",
+        "description": "Tik op de remote op **Toon mijn code**. Neem de zes cijfers over. Zie je een adresvak? Vul het adres met puntjes in dat onder de code staat. Kies hieronder of je meteen de lampen uit je kamers wilt bedienen. Je kunt dit later per kamer aanpassen.",
         "data": {
-          "host": "Remote (naam of IP-adres, Mac-test met :18123)",
-          "pin": "Koppelcode (6 cijfers)"
+          "host": "Adres van de remote",
+          "pin": "Koppelcode (6 cijfers)",
+          "auto_lights": "Mijn kamers en lampen automatisch toevoegen"
         }
       },
       "reconfigure": {
         "title": "Opnieuw koppelen",
         "description": "Kies op dezelfde remote Menu → Opnieuw koppelen. Vul de nieuwe code in om je indeling te behouden.",
         "data": {
-          "host": "Remote (naam of IP-adres, Mac-test met :18123)",
+          "host": "Adres van de remote",
           "pin": "Koppelcode (6 cijfers)"
         }
       }
     },
     "error": {
       "invalid": "Gebruik het lokale IPv4-adres of de volledige .local-naam van het scherm en zes cijfers.",
-      "pin": "Controleer de code. Tik op het scherm voor een nieuwe code.",
+      "pin": "Code verlopen of onjuist. Kies Nieuwe code op de remote en vul alle zes cijfers in.",
       "connect": "Remote onbereikbaar. Controleer het IP-adres en de wifi."
     },
     "abort": {
@@ -36,7 +37,8 @@
         "title": "Schermen beheren",
         "data": {
           "screen": "Kies een kamer"
-        }
+        },
+        "description": "Kies een kamer om de apparaten te wijzigen. Staat je kamer er nog niet bij? Kies dan + Nieuwe kamer en tik op Verzend."
       },
       "edit": {
         "title": "Kamer instellen",

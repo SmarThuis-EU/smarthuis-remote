@@ -7,10 +7,42 @@ except ImportError:
     import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.core import callback
-from homeassistant.helpers import selector
+from homeassistant.helpers import selector, area_registry, device_registry, entity_registry
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from . import DOMAIN
 from .protocol import DOMAINS,valid
+
+def first_rooms(hass):
+    """Offer only ordinary visible lights that already belong to a room."""
+    areas=area_registry.async_get(hass)
+    devices=device_registry.async_get(hass)
+    entities=entity_registry.async_get(hass)
+    grouped={}
+    budget=11000
+    for entity in entities.entities.values():
+        eid=entity.entity_id
+        if not eid.startswith("light.") or entity.hidden_by or entity.disabled_by or entity.entity_category:
+            continue
+        device=devices.async_get(entity.device_id) if entity.device_id else None
+        if device and device.disabled_by:
+            continue
+        area_id=entity.area_id or (device.area_id if device else None)
+        area=areas.async_get_area(area_id) if area_id else None
+        if area:
+            grouped.setdefault((area.name,area_id),[]).append(eid)
+    rooms=[]
+    for (name,_),items in sorted(grouped.items()):
+        selected=[]
+        for eid in sorted(items)[:8]:
+            if len(eid)<=budget:
+                selected.append(eid)
+                budget-=len(eid)
+        if selected:
+            rooms.append({"name":name[:24],"entities":selected})
+        if len(rooms)==8:
+            break
+    return rooms
+
 
 class RemoteFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
@@ -48,7 +80,7 @@ class RemoteFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def configure(self,user_input,entry):
         errors={}
         if user_input:
-            host=user_input["host"].strip().lower()
+            host=user_input.get("host",self.discovered_host).strip().lower()
             pin=user_input["pin"].strip()
             if not valid(host) or not re.fullmatch("[0-9]{6}",pin):
                 errors["base"]="invalid"
@@ -71,13 +103,20 @@ class RemoteFlow(config_entries.ConfigFlow, domain=DOMAIN):
                                 return self.async_update_reload_and_abort(entry,data_updates={"key":key,"host":host})
                             await self.async_set_unique_id(uid)
                             self._abort_if_unique_id_configured(updates={"host":host,"key":key})
-                            return self.async_create_entry(title="SmarThuis Remote · "+uid.removeprefix("smarthuis-remote-").upper(),data={"host":host,"key":key})
+                            rooms=first_rooms(self.hass) if user_input.get("auto_lights",True) else []
+                            return self.async_create_entry(options={"rooms":rooms},title="SmarThuis Remote · "+uid.removeprefix("smarthuis-remote-").upper(),data={"host":host,"key":key})
                         errors["base"]="pin"
                 except (aiohttp.ClientError,asyncio.TimeoutError,KeyError,ValueError,TypeError):
                     errors["base"]="connect"
-        return self.async_show_form(step_id="reconfigure" if entry else "user",errors=errors,data_schema=vol.Schema({
-            vol.Required("host",default=(user_input or {}).get("host",self.discovered_host)):str,
-            vol.Required("pin"):str}))
+        fields={}
+        if entry or not self.discovered_uid:
+            fields[vol.Required("host",default=(user_input or {}).get("host",self.discovered_host))]=str
+        fields[vol.Required("pin")]=str
+        if not entry:
+            fields[vol.Optional("auto_lights",default=(user_input or {}).get("auto_lights",True))]=bool
+        return self.async_show_form(step_id="reconfigure" if entry else "user",
+            errors=errors,data_schema=vol.Schema(fields))
+
 
 class Screens(config_entries.OptionsFlow):
     async def async_step_init(self,user_input=None):
