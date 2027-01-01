@@ -20,7 +20,7 @@ from .protocol import layout,command,sign
 DOMAIN = "smarthuis_remote"
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.SENSOR, Platform.UPDATE]
 _LOG = logging.getLogger(__name__)
-VERSION = "1.0.0-rc.1"
+VERSION = "1.0.0-rc.2"
 
 class Remote:
     def __init__(self,hass,entry):
@@ -119,7 +119,7 @@ class Remote:
 async def async_setup_entry(hass,entry):
     remote=entry.runtime_data=Remote(hass,entry)
     await hass.config_entries.async_forward_entry_setups(entry,PLATFORMS)
-    entry.async_on_unload(async_track_time_interval(hass,remote.sync,timedelta(seconds=1)))
+    entry.async_on_unload(async_track_time_interval(hass,remote.sync,timedelta(milliseconds=500)))
     return True
 
 async def async_unload_entry(hass,entry):
