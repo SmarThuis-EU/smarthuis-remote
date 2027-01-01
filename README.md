@@ -2,7 +2,24 @@
 
 Lokale Home Assistant-integratie voor de SmarThuis Remote M3 Slim op de Guition JC4827W543C. Kies per afstandsbediening maximaal acht kamers met elk acht apparaten. Tik op een lampicoon om te schakelen of op de tegel om helderheid en kleur in te stellen. Rolluiken ondersteunen openen, stoppen, sluiten en positie voor zover het apparaat dat toelaat.
 
-**Testversie 1.0.0-rc.2** · Getest in Home Assistant Core 2026.12.4 met een gesimuleerde remote. De wifi-update van RC1 naar RC2 is ook op een Guition JC4827W543C uitgevoerd en bevestigd in Home Assistant. De nieuwe aanraakbediening moet nog in de praktijk worden getest. Dit is een aangepaste integratie van SmarThuis.
+**Testversie 1.0.0-rc.3** · Getest in Home Assistant Core 2026.12.4 met een gesimuleerde remote. De wifi-update van RC1 naar RC2 is ook op een Guition JC4827W543C uitgevoerd en bevestigd in Home Assistant. De nieuwe aanraakbediening moet nog in de praktijk worden getest. Dit is een aangepaste integratie van SmarThuis.
+
+## Nieuw in RC3
+
+[Zoek en installeer de update](#updates-zoeken-en-installeren). Werk eerst de integratie bij en daarna het scherm. RC3 is met gesimuleerde thermostaten en een gesimuleerde wifi-update getest. Praktijktests op de Guition volgen nog.
+
+**Soepeler bedienen.** De remote bewaart de achtergrond en lange lijsten in het schermgeheugen. Tijdens het schuiven worden alleen de betreffende beeldstroken verstuurd. Na een veeg rolt de lijst kort door. Tik om hem stil te zetten.
+
+### Verwarming toevoegen
+
+1. Open **SmarThuis Remote → Configureer**, selecteer je kamer en kies **Verzend**. Voeg onder **Zichtbare apparaten** de thermostaat (`climate`) toe en sla op.
+2. De tegel toont de gemeten en ingestelde temperatuur in °C. Het icoon kleurt alleen oranje wanneer de thermostaat actieve verwarming meldt. Een ontbrekende meting verschijnt als twee streepjes.
+3. Tik op de tegel. Sleep de regelaar, gebruik **− / +** of kies **Comfort**, **Eco** of **Nacht**. Dit zijn temperatuurkeuzes. Standaard zijn ze 20, 17 en 15 °C. Als er gelijknamige helpers volgens het patroon `input_number.vv_<zone>_comfort`, `_standby` en `_nacht` bestaan, leest de integratie daar de waarden uit.
+4. Kies **1 uur**, **2 uur**, **4 uur** of **Vast** en tik op **Toepassen**. De standaardkeuze is één uur. Bij **Vast** loopt geen hersteltimer. **Terug** sluit zonder wijzigingen.
+
+Home Assistant bewaart de timer, ook als de remote slaapt. Na afloop herstelt de integratie het vorige programma of de vorige handmatige temperatuur. Een tussentijdse wijziging van de stand of doeltemperatuur krijgt voorrang. Als Home Assistant of de thermostaat offline is, kan het herstel pas later plaatsvinden. Houd de integratie actief tot de timer is afgelopen.
+
+Geschikt voor actieve thermostaten met één instelbare doeltemperatuur in °C. De regelaar blijft binnen 8–28 °C en de grenzen van het apparaat. De stap is 0,5 °C of een grotere ondersteunde stap. Een uitgeschakelde thermostaat wordt niet automatisch ingeschakeld.
 
 ## Nieuw in RC2
 

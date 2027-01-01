@@ -1,4 +1,6 @@
 import re
+import math
+import time
 """One display, up to eight named screens, eight entities per screen."""
 import hashlib
 import hmac
@@ -6,8 +8,8 @@ import json
 import unicodedata
 from ipaddress import IPv4Address
 
-DOMAINS = ["light","switch","fan","input_boolean","sensor","binary_sensor","scene","cover"]
-GROUP = dict(zip(DOMAINS, ["Licht","Schakelaar","Ventilator","Schakelaar","Sensor","Sensor","Scene","Rolluik"]))
+DOMAINS = ["light","switch","fan","input_boolean","sensor","binary_sensor","scene","cover","climate"]
+GROUP = dict(zip(DOMAINS, ["Licht","Schakelaar","Ventilator","Schakelaar","Sensor","Sensor","Scene","Rolluik","Klimaat"]))
 
 def valid(host):
     if re.fullmatch(r"smarthuis-remote-[0-9a-f]{6}\.local",host):
@@ -22,7 +24,39 @@ def valid(host):
 def clean(value):
     return unicodedata.normalize("NFKD",str(value).replace("°"," gr ")).encode("ascii","ignore").decode().strip()[:28] or "?"
 
-def layout(rooms, get):
+def temperature(value, fallback=-999):
+    try:
+        return round(float(value)*10)
+    except (ValueError,TypeError,OverflowError):
+        return fallback
+
+
+def climate_row(eid,name,state,get,holds):
+    attrs=state.attributes
+    current=temperature(attrs.get("current_temperature"))
+    target=temperature(attrs.get("temperature"))
+    heating=int(attrs.get("hvac_action")=="heating")
+    if state.state not in ("heat","heat_cool","auto") or not (int(attrs.get("supported_features") or 0)&1):
+        return ["Klimaat",name,"Uit" if state.state=="off" else "Geen doel","",eid,heating,-1]
+    step=max(5,temperature(attrs.get("target_temp_step"),5))
+    origin=temperature(attrs.get("min_temp"),50)
+    low=origin+max(0,math.ceil((80-origin)/step))*step
+    high=min(280,temperature(attrs.get("max_temp"),280))
+    high=low+((high-low)//step)*step
+    if (attrs.get("temperature_unit","°C")!="°C" or target<50 or target>350 or
+        step%5 or step>20 or high<=low):
+        return ["Klimaat",name,"Geen bereik","",eid,heating,-1]
+    presets=[]
+    for suffix,default in (("comfort",200),("standby",170),("nacht",150)):
+        helper=get("input_number.vv_"+eid.split(".",1)[1]+"_"+suffix)
+        val=temperature(helper.state,default) if helper else default
+        presets.append(val if low<=val<=high else min(high,max(low,default)))
+    hold=(holds or {}).get(eid)
+    mins=max(0,math.ceil((hold["end"]-time.time())/60)) if hold else 0
+    return ["Klimaat",name,current,"climate",eid,heating,target,[low,high,step,*presets,mins]]
+
+
+def layout(rooms, get, holds=None):
     result = []
     for room in rooms:
         devices = []
@@ -39,6 +73,9 @@ def layout(rooms, get):
             level = -1
             if state is None or value=="unavailable" or (value=="unknown" and domain!="scene"):
                 label = "Offline"
+            elif domain == "climate":
+                devices.append(climate_row(eid,name,state,get,holds))
+                continue
             elif domain == "cover":
                 flags = int(attrs.get("supported_features",0)) & 15
                 level = attrs.get("current_position")
@@ -78,11 +115,17 @@ def command(data,reply,get=None):
     if n is not None and type(n) is not int:
         return None
     for _,devices in data:
-        for _,_,_,service,eid,flags,_ in devices:
+        for _,_,_,service,eid,flags,_,*extra in devices:
             if not service or target!=eid:
                 continue
             domain=eid.split(".")[0]
             args={"entity_id":eid}
+            if domain=="climate":
+                if service=="climate" and op in ("heat0","heat1","heat2","heat4") and type(n) is int:
+                    low,high,step=extra[0][:3]
+                    if low<=n<=high and (n-low)%step==0:
+                        return "climate","hold",dict(eid=eid,target=n/10,hours=int(op[-1]))
+                return None
             if domain=="cover":
                 if n is None and flags & {"open_cover":1,"close_cover":2,"stop_cover":8}.get(op,0):
                     return domain,op,args

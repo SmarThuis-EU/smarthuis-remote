@@ -15,17 +15,19 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.dispatcher import async_dispatcher_send
+from .heating import Heating
 from .protocol import layout,command,sign
 
 DOMAIN = "smarthuis_remote"
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.SENSOR, Platform.UPDATE]
 _LOG = logging.getLogger(__name__)
-VERSION = "1.0.0-rc.2"
+VERSION = "1.0.0-rc.3"
 
 class Remote:
     def __init__(self,hass,entry):
         self.hass=hass
         self.entry=entry
+        self.heating=Heating(hass,entry)
         self.lock=asyncio.Lock()
         self.session=async_get_clientsession(hass)
         self.signal=f"{DOMAIN}_{entry.entry_id}"
@@ -47,7 +49,7 @@ class Remote:
             entry=self.entry
             key=entry.data["key"]
             get=self.hass.states.get
-            screens=layout(entry.options.get("rooms",[]),get)
+            screens=layout(entry.options.get("rooms",[]),get,self.heating.holds)
             nonce=secrets.token_hex(16)
             body=json.dumps([nonce,screens,1],separators=(",",":")).encode()
             try:
@@ -80,7 +82,10 @@ class Remote:
                 action=command(layout(entry.options.get("rooms",[]),get),reply,get)
                 if action:
                     try:
-                        await self.hass.services.async_call(*action,blocking=True)
+                        if action[:2]==("climate","hold"):
+                            await self.heating.apply(**action[2])
+                        else:
+                            await self.hass.services.async_call(*action,blocking=True)
                     except HomeAssistantError as err:
                         _LOG.warning("Bediening mislukt: %s",err)
 
@@ -118,7 +123,9 @@ class Remote:
 
 async def async_setup_entry(hass,entry):
     remote=entry.runtime_data=Remote(hass,entry)
+    await remote.heating.load()
     await hass.config_entries.async_forward_entry_setups(entry,PLATFORMS)
+    entry.async_on_unload(async_track_time_interval(hass,remote.heating.tick,timedelta(seconds=10)))
     entry.async_on_unload(async_track_time_interval(hass,remote.sync,timedelta(milliseconds=500)))
     return True
 
