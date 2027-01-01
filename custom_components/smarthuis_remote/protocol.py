@@ -131,6 +131,9 @@ def command(data,reply,get=None):
                     return domain,op,args
                 if op=="position" and flags&4 and n is not None and 0<=n<=100:
                     return domain,"set_cover_position",dict(args,position=n)
+            elif domain=="light" and n is None and op in ("turn_on","turn_off") and service in ("turn_on","turn_off"):
+                # A second tap can reverse a command before the first state report arrives.
+                return domain,op,args
             elif n is None and op==service:
                 return domain,service,args
             elif domain=="light" and n is not None:

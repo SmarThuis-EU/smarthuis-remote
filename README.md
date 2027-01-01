@@ -8,7 +8,11 @@
 
 Lokale Home Assistant-integratie voor de SmarThuis Remote M3 Slim op de Guition JC4827W543C. Kies per afstandsbediening maximaal acht kamers met elk acht apparaten. Tik op een lampicoon om te schakelen of op de tegel om helderheid en kleur in te stellen. Rolluiken ondersteunen openen, stoppen, sluiten en positie voor zover het apparaat dat toelaat.
 
-**Testversie 1.0.0-rc.4** · Getest in Home Assistant Core 2026.12.4 met een gesimuleerde remote. De wifi-update van RC1 naar RC2 is ook op een Guition JC4827W543C uitgevoerd en bevestigd in Home Assistant. De nieuwe aanraakbediening moet nog in de praktijk worden getest. Dit is een aangepaste integratie van SmarThuis.
+**Testversie 1.0.0-rc.5** · Getest in Home Assistant Core 2026.12.4 met een gesimuleerde remote. De wifi-update van RC1 naar RC2 is ook op een Guition JC4827W543C uitgevoerd en bevestigd in Home Assistant. De nieuwe aanraakbediening moet nog in de praktijk worden getest. Dit is een aangepaste integratie van SmarThuis.
+
+## Nieuw in RC5
+
+Bij een tik op het lampicoon verandert de tegel meteen. Drie puntjes geven aan dat de remote nog wacht op Home Assistant. Pas na twee opeenvolgende meldingen van de gekozen stand verdwijnt die indicatie. Komt er binnen tien seconden na het versturen geen bevestiging, dan toont de remote weer de laatst gemelde stand. Een onbereikbare lamp wordt als offline weergegeven. Ook een snelle tweede tik kan de eerste opdracht terugdraaien.
 
 ## Nieuw in RC4
 

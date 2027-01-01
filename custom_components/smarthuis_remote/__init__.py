@@ -21,7 +21,7 @@ from .protocol import layout,command,sign
 DOMAIN = "smarthuis_remote"
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.SENSOR, Platform.UPDATE]
 _LOG = logging.getLogger(__name__)
-VERSION = "1.0.0-rc.4"
+VERSION = "1.0.0-rc.5"
 
 class Remote:
     def __init__(self,hass,entry):
