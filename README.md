@@ -13,7 +13,21 @@ Gebruik Home Assistant 2026.12 of nieuwer. Maak eerst een back-up. De ingebouwde
 3. Open **SmarThuis Remote**, kies **Installeren** en herstart Home Assistant als daarom wordt gevraagd.
 4. Open **Instellingen → Apparaten & diensten**. Kies de ontdekte remote of klik op **Integratie toevoegen → SmarThuis Remote**.
 5. Gebruik het lokale IPv4-adres of de unieke .local-naam van de remote en de zescijferige code. De code verloopt na vijf minuten. Je hebt geen Home Assistant-token nodig.
-6. Kies **Configureren → Nieuwe kamer**, selecteer je apparaten en kies de positie van de kamer. Wijzigingen verschijnen via wifi op het scherm.
+6. Open **Instellingen → Apparaten & diensten → SmarThuis Remote**. Klik op het tandwiel **Configureer** naast de gewenste remote.
+
+## Kamers en apparaten instellen
+
+**1. Open je remote.** Heb je het optionele dashboard **SmarThuis Remote** in de zijbalk? Kies **Kamers en apparaten instellen** en klik daarna op het tandwiel **Configureer**. Zonder dashboard volg je stap 6 hierboven. Het dashboard op de afbeelding is apart ingericht en wordt niet automatisch meegeleverd.
+
+<img src="docs/dashboard.jpg" width="380" alt="Dashboard met verbindingsstatus, wifi, firmware en de knop Kamers en apparaten instellen">
+
+**2. Kies een kamer.** Selecteer in **Schermen beheren** een bestaande kamer om die te wijzigen of kies **+ Nieuwe kamer**. Klik op **Verzend**.
+
+<img src="docs/kamers.jpg" width="460" alt="Schermen beheren met Woonkamer en de optie Nieuwe kamer">
+
+**3. Bepaal wat je ziet.** Vul de kamernaam in, kies bij **Zichtbare apparaten** maximaal acht apparaten en stel de volgorde van de kamer in. Haal een apparaat uit de lijst om het op de remote te verbergen. Klik op **Verzend** om op te slaan. De verbonden remote haalt de wijzigingen via wifi op.
+
+<img src="docs/instellen.jpg" width="460" alt="Kamer instellen met velden voor naam, zichtbare apparaten en volgorde">
 
 ## Touchscreen en updates
 
