@@ -1,0 +1,60 @@
+{
+  "title": "SmarThuis Remote",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Remote koppelen",
+        "description": "Neem de code over van je touchscreen. Gebruik bij verbindingsproblemen het IP-adres op het scherm.",
+        "data": {
+          "host": "Remote (naam of IP-adres, Mac-test met :18123)",
+          "pin": "Koppelcode (6 cijfers)"
+        }
+      },
+      "reconfigure": {
+        "title": "Opnieuw koppelen",
+        "description": "Kies op dezelfde remote Menu → Opnieuw koppelen. Vul de nieuwe code in om je indeling te behouden.",
+        "data": {
+          "host": "Remote (naam of IP-adres, Mac-test met :18123)",
+          "pin": "Koppelcode (6 cijfers)"
+        }
+      }
+    },
+    "error": {
+      "invalid": "Gebruik het lokale IPv4-adres of de volledige .local-naam van het scherm en zes cijfers.",
+      "pin": "Controleer de code. Tik op het scherm voor een nieuwe code.",
+      "connect": "Remote onbereikbaar. Controleer het IP-adres en de wifi."
+    },
+    "abort": {
+      "already_configured": "Deze remote is al ingesteld.",
+      "invalid_device": "Dit is niet de verwachte SmarThuis Remote.",
+      "reconfigure_successful": "De remote is opnieuw gekoppeld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Schermen beheren",
+        "data": {
+          "screen": "Kies een kamer"
+        }
+      },
+      "edit": {
+        "title": "Kamer instellen",
+        "description": "Kies maximaal acht apparaten. Verwijder een apparaat uit de lijst om het te verbergen.",
+        "data": {
+          "name": "Kamernaam",
+          "entities": "Zichtbare apparaten",
+          "delete": "Hele kamer van de remote verwijderen",
+          "position": "Volgorde op het kamerscherm"
+        }
+      }
+    },
+    "error": {
+      "size": "Gebruik een naam van maximaal 24 tekens en kies 1 tot 8 apparaten."
+    },
+    "abort": {
+      "too_large": "Te veel lange entiteitsnamen. Selecteer minder apparaten."
+    }
+  },
+  "flow_title": "SmarThuis Remote · {name}"
+}

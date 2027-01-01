@@ -1,0 +1,59 @@
+{
+  "title": "SmarThuis Remote",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pair your remote",
+        "description": "Enter the six digits shown on the display.",
+        "data": {
+          "host": "Local IP address or hostname",
+          "pin": "Pairing code"
+        }
+      },
+      "reconfigure": {
+        "title": "Pair again",
+        "description": "Choose Opnieuw koppelen on the same display. Enter the new code to keep your rooms.",
+        "data": {
+          "host": "Local IP address or hostname",
+          "pin": "Pairing code"
+        }
+      }
+    },
+    "error": {
+      "invalid": "Use the local IP address or .local name and six digits.",
+      "pin": "Check the pairing code.",
+      "connect": "Cannot connect."
+    },
+    "abort": {
+      "already_configured": "Already paired.",
+      "invalid_device": "Unexpected remote.",
+      "reconfigure_successful": "Pairing updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Manage screens",
+        "data": {
+          "screen": "Room"
+        }
+      },
+      "edit": {
+        "title": "Room settings",
+        "data": {
+          "name": "Room name",
+          "entities": "Visible entities",
+          "position": "Room order",
+          "delete": "Remove room from remote"
+        }
+      }
+    },
+    "error": {
+      "size": "Use up to 24 characters and select 1–8 entities."
+    },
+    "abort": {
+      "too_large": "Too many long entity IDs."
+    }
+  },
+  "flow_title": "SmarThuis Remote · {name}"
+}
